@@ -270,7 +270,9 @@ Sold by: ${order.staff?.name} | ${order.staff?.region}
   };
 
   const handleSaveCustomer = async (e: any) => {
-    e.preventDefault(); if (!authUser) return; setSaving(true);
+    e.preventDefault();
+    if (!authUser) { toast("Session still loading—please try again in a second."); return; }
+    setSaving(true);
     const address = [custForm.estate, custForm.court, custForm.house].filter(Boolean).join(", ");
     const payload = { customer_name: custForm.customer_name, business_name: custForm.customer_name, contact_person: custForm.customer_name, phone: custForm.phone, address, type: custForm.account_type, preferences: custForm.prefs ? { likes: custForm.prefs } : {}, created_by: authUser.id, refill_cycle_days: custForm.refill_cycle_days ? Number(custForm.refill_cycle_days) : null };
     let error: any;
@@ -826,7 +828,7 @@ Sold by: ${order.staff?.name} | ${order.staff?.region}
       {showInvoice && (
         <div className="fixed inset-0 bg-black/95 backdrop-blur-xl z-50 flex items-center justify-center p-4">
           <div className="bg-[#0c0c0c] border border-white/10 w-full max-w-md p-8 lg:p-10 rounded-[3rem]">
-            <div className="flex justify-between items-center mb-8"><h2 className="text-xl font-black italic uppercase">Invoice</h2><button onClick={() => setShowInvoice(null)}><X size={24}/></button></div>
+            <div className="flex justify-between items-center mb-5"><h2 className="text-xl font-black italic uppercase">Invoice</h2><button onClick={() => setShowInvoice(null)}><X size={24}/></button></div>
             <div className="bg-white/5 rounded-2xl p-6 space-y-3 font-mono text-xs">
               <p className="font-black text-base">🛍️ ORDER SUMMARY</p>
               <div className="border-t border-white/10 pt-3 space-y-1">
@@ -869,9 +871,9 @@ Sold by: ${order.staff?.name} | ${order.staff?.region}
 
       {showCustModal && (
         <div className="fixed inset-0 bg-black/95 backdrop-blur-xl z-50 flex items-center justify-center p-4">
-          <div className="bg-[#0c0c0c] border border-white/10 w-full max-w-lg p-8 lg:p-12 rounded-[3rem]">
+          <div className="bg-[#0c0c0c] border border-white/10 w-full max-w-lg max-h-[90dvh] overflow-y-auto p-6 sm:p-8 rounded-[2.5rem]">
             <div className="flex justify-between items-center mb-8"><h2 className="text-2xl font-black italic uppercase">{isEditing?"Edit Contact":"New Contact"}</h2><button onClick={() => setShowCustModal(false)}><X size={28}/></button></div>
-            <form onSubmit={handleSaveCustomer} className="grid grid-cols-2 gap-4 lg:gap-6">
+            <form onSubmit={handleSaveCustomer} className="grid grid-cols-2 gap-3.5">
               <div className="col-span-2"><label className="text-[9px] font-black text-zinc-400 uppercase tracking-widest block mb-2">Full Name *</label>
                 <input className="w-full bg-white/5 border border-white/5 rounded-2xl p-4 outline-none focus:border-white font-bold text-sm" value={custForm.customer_name} onChange={e=>setCustForm({...custForm,customer_name:e.target.value})} required placeholder="Customer full name"/>
               </div>
@@ -901,7 +903,7 @@ Sold by: ${order.staff?.name} | ${order.staff?.region}
               <div className="col-span-2"><label className="text-[9px] font-black text-zinc-400 uppercase tracking-widest block mb-2">Notes</label>
                 <textarea className="w-full bg-white/5 border border-white/5 rounded-2xl p-4 outline-none focus:border-white font-bold text-sm h-20 resize-none" value={custForm.prefs} onChange={e=>setCustForm({...custForm,prefs:e.target.value})} placeholder="What do they like?"/>
               </div>
-              <button type="submit" disabled={saving} className="col-span-2 bg-white text-black py-5 rounded-3xl font-black text-[11px] uppercase tracking-[0.4em] disabled:opacity-50">{saving?"Saving...":isEditing?"Update Contact":"Save Contact"}</button>
+              <button type="submit" disabled={saving} className="col-span-2 bg-white text-black py-4 rounded-2xl font-black text-[11px] uppercase tracking-[0.3em] disabled:opacity-50 cursor-pointer">{saving?"Saving...":isEditing?"Update Contact":"Save Contact"}</button>
             </form>
           </div>
         </div>
